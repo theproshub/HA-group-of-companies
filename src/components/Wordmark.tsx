@@ -1,13 +1,14 @@
 import { cn } from '@/lib/cn'
 import { SITE_NAME } from '@/content/site'
 
+/** Set as a stencilled consignee mark rather than a logotype. */
 export default function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn('inline-flex items-baseline gap-2', className)} aria-label={SITE_NAME}>
-      <span className="font-display text-ink text-2xl leading-none font-semibold tracking-tight">
-        H<span className="text-accent px-0.5 italic">&amp;</span>A
+    <span className={cn('inline-flex items-center gap-2.5', className)} aria-label={SITE_NAME}>
+      <span className="border-ink text-ink data border-2 px-2 py-1 text-lg leading-none font-medium tracking-[0.08em]">
+        H&amp;A
       </span>
-      <span className="font-body text-muted hidden text-[10px] leading-tight tracking-[0.16em] uppercase sm:inline-block">
+      <span className="data text-ink-3 hidden text-[9px] leading-[1.35] tracking-[0.18em] uppercase sm:block">
         Group of
         <br />
         Companies

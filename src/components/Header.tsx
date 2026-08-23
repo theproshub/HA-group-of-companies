@@ -3,26 +3,34 @@ import Container from './Container'
 import Wordmark from './Wordmark'
 import WhatsAppLink from './WhatsAppLink'
 import MobileNav from './MobileNav'
-import { NAV_ITEMS, SITE_NAME } from '@/content/site'
+import { NAV_ITEMS, SITE_NAME, CONTACT } from '@/content/site'
 
 export default function Header() {
   return (
-    <header className="border-line bg-ground/95 sticky top-0 z-50 border-b backdrop-blur">
+    <header className="border-ink bg-copy sticky top-0 z-50 border-b-2">
+      {/* Operations strip — the routing line, the way a document header states
+          its origin and destination. Text comes verbatim from the profile. */}
+      <div className="border-rule border-b">
+        <Container>
+          <p className="data text-ink-3 py-1.5 text-[10px] tracking-[0.18em] uppercase">
+            {CONTACT.sourcingOperations}
+          </p>
+        </Container>
+      </div>
+
       <Container>
-        <div className="flex h-20 items-center justify-between gap-6">
+        <div className="flex h-16 items-center justify-between gap-6 sm:h-[68px]">
           <Link href="/" aria-label={`${SITE_NAME} — home`} className="shrink-0">
             <Wordmark />
           </Link>
 
-          {/* Home is dropped on desktop because the wordmark already links home;
-              the mobile panel keeps it, where the wordmark reads less as a button. */}
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="data flex items-center gap-6 text-[11px] tracking-[0.12em] uppercase">
               {NAV_ITEMS.filter((item) => item.href !== '/').map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="font-body text-body hover:text-accent text-sm font-medium transition-colors"
+                    className="text-ink-2 hover:text-stamp transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -33,9 +41,8 @@ export default function Header() {
 
           <div className="flex items-center gap-2">
             {/* Visible at every width: WhatsApp is the site's only conversion
-                path, and hiding it on small phones would remove the primary CTA
-                for most of the audience. */}
-            <WhatsAppLink className="px-3.5 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm">
+                path, and most of the audience is on small phones. */}
+            <WhatsAppLink className="px-3 py-2 text-[10px] sm:px-4 sm:py-2.5 sm:text-xs">
               WhatsApp
             </WhatsAppLink>
             <MobileNav />

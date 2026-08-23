@@ -1,41 +1,70 @@
 import { cn } from '@/lib/cn'
 import Container from './Container'
+import DocMarker from './DocMarker'
+
+/**
+ * Vertical rhythm is deliberately uneven — `tight`, `normal` and `open` exist so
+ * sections can breathe differently. A single uniform padding scale across every
+ * section is one of the clearest tells of a templated page.
+ */
+const RHYTHM = {
+  tight: 'py-12 sm:py-16',
+  normal: 'py-20 sm:py-28',
+  open: 'py-28 sm:py-40',
+} as const
 
 export default function Section({
   children,
-  eyebrow,
+  code,
+  label,
   title,
   intro,
   id,
-  rule = true,
+  rhythm = 'normal',
   className,
 }: {
   children?: React.ReactNode
-  eyebrow?: string
+  code?: string
+  label?: string
   title?: string
   intro?: string
   id?: string
-  rule?: boolean
+  rhythm?: keyof typeof RHYTHM
   className?: string
 }) {
+  const hasHead = Boolean((code && label) || title || intro)
   return (
-    <section id={id} className={cn('py-16 sm:py-24', id && 'scroll-mt-24', className)}>
+    <section
+      id={id}
+      className={cn(RHYTHM[rhythm], id && 'scroll-mt-24', className)}
+    >
       <Container>
-        {(eyebrow || title || intro) && (
-          <div className="max-w-3xl">
-            {eyebrow && (
-              <p className="font-body text-accent mb-3 text-xs font-semibold tracking-[0.18em] uppercase">
-                {eyebrow}
-              </p>
-            )}
-            {title && (
-              <h2 className="text-3xl leading-tight sm:text-4xl">{title}</h2>
-            )}
-            {rule && <div className="bg-accent mt-6 h-px w-16" aria-hidden="true" />}
-            {intro && <p className="text-body mt-6 text-lg leading-relaxed">{intro}</p>}
-          </div>
+        {hasHead && (
+          <>
+            {code && label && <DocMarker code={code} label={label} className="mb-8" />}
+            {/* Title anchors hard left. Asymmetry comes from the summary sitting
+                off in the right-hand columns, not from indenting the heading —
+                a short centred-looking title reads as an accident. */}
+            <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
+              {title && (
+                <h2 className="text-4xl sm:text-5xl lg:col-span-7 lg:text-6xl">
+                  {title}
+                </h2>
+              )}
+              {intro && (
+                <p
+                  className={cn(
+                    'text-ink-2 text-lg leading-relaxed',
+                    title ? 'lg:col-span-5 lg:self-end' : 'max-w-[58ch] lg:col-span-8',
+                  )}
+                >
+                  {intro}
+                </p>
+              )}
+            </div>
+          </>
         )}
-        {children && <div className={cn(title && 'mt-12')}>{children}</div>}
+        {children && <div className={cn(hasHead && 'mt-16')}>{children}</div>}
       </Container>
     </section>
   )

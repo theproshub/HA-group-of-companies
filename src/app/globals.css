@@ -1,41 +1,50 @@
 @import "tailwindcss";
 
+/*
+  Palette source: the paperwork of international freight.
+  --copy is the pale blue of an NCR duplicate — the carbon copy of the packing
+  list that stays with the shipper. --stamp is customs/ministry stamp ink.
+  One accent only. Everything else is ink, rule and paper.
+*/
 :root {
-  --ground: #FAF9F6;
-  --surface: #FFFFFF;
-  --ink: #0B1F3A;
-  --body: #3F4A5A;
-  --muted: #6B7688;
-  --line: #E3E1DA;
-  --accent: #C08A2E;
-  --accent-contrast: #FFFFFF;
+  --copy: #DCE3E8;
+  --sheet: #F4F7F9;
+  --ink: #0F1417;
+  --ink-2: #4A555E;
+  --ink-3: #5C6670;
+  --rule: #B6C2CA;
+  --rule-strong: #8C9BA6;
+  --stamp: #A8231B;
+  --stamp-ink: #F4F7F9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #0A1526;
-    --surface: #10203A;
-    --ink: #F2F5F9;
-    --body: #C3CCDA;
-    --muted: #8D9AAD;
-    --line: #22354F;
-    --accent: #DCA94A;
-    --accent-contrast: #0A1526;
+    --copy: #0D1317;
+    --sheet: #141C22;
+    --ink: #E4EAEE;
+    --ink-2: #9FADB6;
+    --ink-3: #7C8A94;
+    --rule: #263239;
+    --rule-strong: #3A4952;
+    --stamp: #E85C4E;
+    --stamp-ink: #0D1317;
   }
 }
 
 @theme inline {
-  --color-ground: var(--ground);
-  --color-surface: var(--surface);
+  --color-copy: var(--copy);
+  --color-sheet: var(--sheet);
   --color-ink: var(--ink);
-  --color-body: var(--body);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-contrast: var(--accent-contrast);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-stamp: var(--stamp);
+  --color-stamp-ink: var(--stamp-ink);
 
-  --font-display: var(--font-fraunces);
-  --font-body: var(--font-inter);
+  --font-display: var(--font-archivo);
+  --font-data: var(--font-dm-mono);
 }
 
 @layer base {
@@ -45,28 +54,33 @@
   }
 
   body {
-    background-color: var(--ground);
-    color: var(--body);
-    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--copy);
+    color: var(--ink-2);
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4 {
     color: var(--ink);
-    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
     text-wrap: balance;
   }
 
-  p {
-    text-wrap: pretty;
+  p { text-wrap: pretty; }
+
+  /* Data, references, codes and labels are set in mono because that is how
+     they appear on the documents this design is drawn from. */
+  .data {
+    font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+    font-feature-settings: "tnum" 1;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 2px solid var(--stamp);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

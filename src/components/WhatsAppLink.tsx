@@ -3,11 +3,9 @@ import { CONTACT } from '@/content/site'
 import { toWhatsAppUrl } from '@/lib/phone'
 
 const VARIANTS = {
-  solid:
-    'bg-accent text-accent-contrast hover:opacity-90 rounded-md px-5 py-2.5 text-sm font-semibold',
-  outline:
-    'border-accent text-accent hover:bg-accent hover:text-accent-contrast rounded-md border px-5 py-2.5 text-sm font-semibold',
-  inline: 'text-accent underline underline-offset-4 hover:opacity-80',
+  solid: 'bg-stamp text-stamp-ink hover:opacity-90 px-4 py-2.5',
+  outline: 'border-ink text-ink hover:bg-ink hover:text-copy border-2 px-4 py-2.5',
+  inline: 'text-stamp underline underline-offset-4 hover:opacity-80',
 } as const
 
 export default function WhatsAppLink({
@@ -27,7 +25,7 @@ export default function WhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'font-body inline-flex items-center gap-2 transition-colors',
+        'data inline-flex items-center gap-2 text-xs tracking-[0.12em] uppercase transition-opacity',
         VARIANTS[variant],
         className,
       )}

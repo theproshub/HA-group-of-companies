@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, Inter } from 'next/font/google'
+import { Archivo, DM_Mono } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import {
@@ -12,16 +12,17 @@ import {
 import { toTelHref } from '@/lib/phone'
 import './globals.css'
 
-const fraunces = Fraunces({
+const archivo = Archivo({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-fraunces',
+  variable: '--font-archivo',
 })
 
-const inter = Inter({
+const dmMono = DM_Mono({
   subsets: ['latin'],
+  weight: ['400', '500'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-dm-mono',
 })
 
 export const metadata: Metadata = {
@@ -78,7 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${inter.variable}`}
+      className={`${archivo.variable} ${dmMono.variable}`}
     >
       <body>
         {/* Locally-constructed object, no user input, so no injection surface. */}
@@ -88,7 +89,7 @@ export default function RootLayout({
         />
         <a
           href="#main"
-          className="bg-accent text-accent-contrast font-body sr-only rounded-md px-4 py-2 text-sm font-semibold focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60]"
+          className="bg-stamp text-stamp-ink data sr-only px-4 py-2 text-xs tracking-widest uppercase focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60]"
         >
           Skip to content
         </a>
