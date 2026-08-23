@@ -230,3 +230,26 @@ describe('about copy', () => {
     expect(VISION_STATEMENT).toContain('African business group')
   })
 })
+
+import { DIVISION_ART, INDUSTRY_ART } from '@/content/pictograms'
+
+describe('pictogram coverage', () => {
+  it('gives every division an illustration', () => {
+    for (const division of DIVISIONS) {
+      expect(DIVISION_ART[division.slug]).toBeTruthy()
+    }
+  })
+
+  it('gives every industry an illustration', () => {
+    for (const industry of INDUSTRIES) {
+      expect(INDUSTRY_ART[industry.slug]).toBeTruthy()
+    }
+  })
+
+  it('does not map slugs that no longer exist', () => {
+    const divisionSlugs = new Set(DIVISIONS.map((d) => d.slug))
+    const industrySlugs = new Set(INDUSTRIES.map((i) => i.slug))
+    for (const slug of Object.keys(DIVISION_ART)) expect(divisionSlugs.has(slug)).toBe(true)
+    for (const slug of Object.keys(INDUSTRY_ART)) expect(industrySlugs.has(slug)).toBe(true)
+  })
+})

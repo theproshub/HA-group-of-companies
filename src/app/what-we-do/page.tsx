@@ -8,6 +8,8 @@ import Block from '@/components/Block'
 import PageHero from '@/components/PageHero'
 import CTABand from '@/components/CTABand'
 import { DIVISIONS, DIVISIONS_NOTE } from '@/content/divisions'
+import { DIVISION_ART } from '@/content/pictograms'
+import Pictogram from '@/components/Pictogram'
 import { WHY_POINTS } from '@/content/why'
 
 export const metadata: Metadata = {
@@ -31,12 +33,15 @@ export default function WhatWeDoPage() {
           {DIVISIONS.map((division, index) => (
             <Block key={division.slug}>
               <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
-                <p
-                  className="data text-rule-strong text-4xl leading-none sm:text-5xl"
-                  aria-hidden="true"
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </p>
+                <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-3">
+                  <Pictogram
+                    name={DIVISION_ART[division.slug]}
+                    className="text-stamp size-14 shrink-0"
+                  />
+                  <p className="data text-rule-strong text-sm" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </p>
+                </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <h2 className="text-2xl leading-snug">{division.name}</h2>

@@ -8,7 +8,10 @@ import ShippingMark from '@/components/ShippingMark'
 import StampImpression from '@/components/StampImpression'
 import { TAGLINE } from '@/content/site'
 import { DIVISIONS } from '@/content/divisions'
+import { DIVISION_ART } from '@/content/pictograms'
+import Pictogram from '@/components/Pictogram'
 import { INDUSTRIES } from '@/content/industries'
+import { INDUSTRY_ART } from '@/content/pictograms'
 import { WHY_POINTS } from '@/content/why'
 import { SOURCING_STEPS } from '@/content/sourcing'
 import { PROJECTS } from '@/content/projects'
@@ -75,6 +78,10 @@ export default function Home() {
         <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
           {DIVISIONS.map((division) => (
             <Block key={division.slug}>
+              <Pictogram
+                name={DIVISION_ART[division.slug]}
+                className="text-stamp mb-6 size-14"
+              />
               <p className="data text-ink-3 text-[10px] tracking-[0.14em] uppercase">
                 {division.status === 'core' ? (
                   <span className="text-stamp">Core business</span>
@@ -149,6 +156,10 @@ export default function Home() {
                 <span className="text-rule-strong w-6 shrink-0" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>
+                <Pictogram
+                  name={INDUSTRY_ART[industry.slug]}
+                  className="text-ink-3 group-hover:text-stamp size-6 shrink-0 transition-colors"
+                />
                 <span className="text-ink-2 group-hover:text-stamp min-w-0 tracking-[0.06em] uppercase">
                   {industry.name}
                 </span>

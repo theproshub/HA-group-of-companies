@@ -4,6 +4,8 @@ import Block from '@/components/Block'
 import PageHero from '@/components/PageHero'
 import CTABand from '@/components/CTABand'
 import { INDUSTRIES } from '@/content/industries'
+import { INDUSTRY_ART } from '@/content/pictograms'
+import Pictogram from '@/components/Pictogram'
 
 export const metadata: Metadata = {
   title: 'Industries',
@@ -26,6 +28,10 @@ export default function IndustriesPage() {
           {INDUSTRIES.map((industry) => (
             <Block key={industry.slug} id={industry.slug} className="scroll-mt-28">
               <div>
+                <Pictogram
+                  name={INDUSTRY_ART[industry.slug]}
+                  className="text-stamp mb-6 size-14"
+                />
                 <h2 className="text-2xl leading-snug">{industry.name}</h2>
                 <p className="text-ink-2 mt-3 leading-relaxed">{industry.blurb}</p>
                 {/* "Potential solutions" repeats the profile's own hedge. Do not
