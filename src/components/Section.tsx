@@ -19,7 +19,7 @@ export default function Section({
   className?: string
 }) {
   return (
-    <section id={id} className={cn('py-16 sm:py-24', id && 'scroll-mt-20', className)}>
+    <section id={id} className={cn('py-16 sm:py-24', id && 'scroll-mt-24', className)}>
       <Container>
         {(eyebrow || title || intro) && (
           <div className="max-w-3xl">
