@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# H & A Group of Companies — Website
 
-## Getting Started
+Static marketing site for H & A Group of Companies, a Liberian sourcing and
+supply business.
 
-First, run the development server:
+**Live:** not yet deployed
+**Stack:** Next.js 16 (App Router), TypeScript, Tailwind CSS v4
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Local dev server on http://localhost:3000 |
+| `npm run build` | Production build; all routes prerender to static |
+| `npm run build:check` | Same build, into `.next-verify` — safe to run while `npm run dev` is live |
+| `npm run lint` | ESLint |
+| `npm test` | Vitest — content-layer and link-construction tests |
+| `npx tsc --noEmit` | Type check |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> Use `build:check`, not `build`, while a dev server is running. Both write to
+> `.next` by default and will clobber each other, which shows up as routes
+> mysteriously 404ing in dev.
 
-## Learn More
+## Editing the site content
 
-To learn more about Next.js, take a look at the following resources:
+**All copy lives in `src/content/`.** You do not need to touch a page component
+to change text.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| To change | Edit |
+|---|---|
+| Phone numbers, email, address, social links, domain | `src/content/site.ts` |
+| The 11 sourcing steps and 13 services | `src/content/sourcing.ts` |
+| Industries and their product lists | `src/content/industries.ts` |
+| Business divisions | `src/content/divisions.ts` |
+| Core values | `src/content/values.ts` |
+| Company story and vision | `src/content/about.ts` |
+| Mission and customer commitments | `src/content/commitments.ts` |
+| "Why choose us" points | `src/content/why.ts` |
+| Founder bios | `src/content/leadership.ts` |
+| Partners | `src/content/partnerships.ts` |
+| Projects | `src/content/projects.ts` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding a project
 
-## Deploy on Vercel
+Append an object to `PROJECTS` in `src/content/projects.ts`. The projects page
+renders whatever is in the array — no layout changes needed. Update the
+"exactly one project" assertion in `src/tests/content.test.ts` when you do.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Dropping in the real logo
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Replace `public/logo.svg` with the real logo.
+2. To use it in the header and footer, edit `src/components/Wordmark.tsx` and
+   replace the text markup with a `next/image` pointing at the file. Both the
+   header and footer read from that one component.
+3. `src/app/icon.svg` is the browser-tab favicon and is separate — replace it
+   too if you want the tab icon to match.
+
+## Content rules
+
+Site copy derives from `docs/source/company-profile.md`. **Do not add claims
+that document does not support** — no invented statistics, client names, or
+founding dates.
+
+The company is young and its own profile is carefully hedged ("developing",
+"exploring", "potential solutions"); the site preserves that deliberately.
+Three tests enforce it:
+
+- `DIVISIONS` must have exactly one `core` division and four `developing`
+- `PROJECTS` must have exactly one entry
+- The partnerships heading stays "Current and Future Partnerships" verbatim
+
+Overstating a young company's track record is the fastest way to lose the trust
+of the institutional buyers this site is built to reach.
+
+## Architecture notes
+
+- **Fully static.** Every route prerenders at build time. No database, no API
+  routes, no server actions, no environment variables.
+- **One client component.** `src/components/MobileNav.tsx` is the only
+  `'use client'` file. Keep it that way.
+- **Dark mode** follows `prefers-color-scheme`. There is no toggle.
+- **Colour tokens** are defined in `src/app/globals.css` as CSS custom
+  properties on `:root`, then mapped to Tailwind via `@theme inline`. Defining
+  them directly inside `@theme` would freeze them and break dark mode.
+- The CTA band and footer use a hardcoded `#0B1F3A` rather than the `ink`
+  token, because `ink` inverts in dark mode and they must stay dark.
+
+## Before launch
+
+- [ ] Register a domain and update `SITE_URL` in `src/content/site.ts`
+- [ ] Confirm the Facebook, Instagram and LinkedIn URLs in `src/content/site.ts`
+      — the profile named the accounts but gave no links, so these are guesses
+- [ ] Replace the Gmail address with a domain email once available
+- [ ] Drop in the real logo
+
+## Deploying
+
+Push to GitHub and import the repository at [vercel.com/new](https://vercel.com/new).
+No environment variables are required.

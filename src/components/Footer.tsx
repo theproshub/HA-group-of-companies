@@ -14,7 +14,9 @@ import { toTelHref } from '@/lib/phone'
 export default function Footer() {
   return (
     // Fixed dark hex rather than bg-ink, for the same reason as CTABand.
-    <footer className="bg-[#0B1F3A] text-white/70">
+    // border-t separates the footer from CTABand, which shares the same dark
+    // hex — without it the two merge into one block and the CTA loses weight.
+    <footer className="border-t border-white/10 bg-[#0B1F3A] text-white/70">
       <Container>
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">

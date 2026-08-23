@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Output of `npm run build:check`, which builds to a separate dist dir so
+    // it can run alongside a live dev server. Build output must not be linted.
+    ".next-verify/**",
   ]),
 ]);
 
