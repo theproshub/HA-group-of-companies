@@ -92,3 +92,141 @@ describe('INDUSTRIES', () => {
     }
   })
 })
+
+import { VALUES } from '@/content/values'
+import { DIVISIONS } from '@/content/divisions'
+import { WHY_POINTS } from '@/content/why'
+import { FOUNDERS, JOINT_LEADERSHIP } from '@/content/leadership'
+import { NAMED_PARTNERS, PARTNER_CATEGORIES } from '@/content/partnerships'
+import { PROJECTS } from '@/content/projects'
+import { MISSION_COMMITMENTS, CUSTOMER_COMMITMENTS } from '@/content/commitments'
+import { ABOUT_PARAGRAPHS, VISION_STATEMENT } from '@/content/about'
+
+describe('VALUES', () => {
+  it('has the eight core values from the profile', () => {
+    expect(VALUES).toHaveLength(8)
+  })
+
+  it('leads with Integrity', () => {
+    expect(VALUES[0].name).toBe('Integrity')
+  })
+
+  it('gives every value a description', () => {
+    for (const value of VALUES) {
+      expect(value.description.trim().length).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('DIVISIONS', () => {
+  it('has the five divisions from the profile', () => {
+    expect(DIVISIONS).toHaveLength(5)
+  })
+
+  it('marks sourcing as the only core division', () => {
+    const core = DIVISIONS.filter((d) => d.status === 'core')
+    expect(core).toHaveLength(1)
+    expect(core[0].slug).toBe('sourcing-and-supply')
+  })
+
+  it('marks every other division as developing, matching the profile hedging', () => {
+    const developing = DIVISIONS.filter((d) => d.status === 'developing')
+    expect(developing).toHaveLength(4)
+  })
+
+  it('uses unique, url-safe slugs', () => {
+    const slugs = DIVISIONS.map((d) => d.slug)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const slug of slugs) {
+      expect(slug).toMatch(/^[a-z]+(-[a-z]+)*$/)
+    }
+  })
+})
+
+describe('WHY_POINTS', () => {
+  it('has the nine reasons from the profile', () => {
+    expect(WHY_POINTS).toHaveLength(9)
+  })
+
+  it('numbers them 1 to 9 in order', () => {
+    expect(WHY_POINTS.map((p) => p.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+  })
+})
+
+describe('FOUNDERS', () => {
+  it('has both co-founders', () => {
+    expect(FOUNDERS).toHaveLength(2)
+  })
+
+  it('names the CAO first and the COO second, matching the profile order', () => {
+    expect(FOUNDERS[0].role).toContain('Chief Administrative Officer')
+    expect(FOUNDERS[1].role).toContain('Chief Operations Officer')
+  })
+
+  it('derives two-letter initials for the avatar fallback', () => {
+    for (const founder of FOUNDERS) {
+      expect(founder.initials).toMatch(/^[A-Z]{2}$/)
+    }
+  })
+
+  it('gives every founder at least one responsibility', () => {
+    for (const founder of FOUNDERS) {
+      expect(founder.responsibilities.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('carries the joint leadership philosophy verbatim', () => {
+    expect(JOINT_LEADERSHIP.philosophy).toBe(
+      'Lead together. Execute with clarity. Grow with purpose.',
+    )
+  })
+})
+
+describe('partnerships', () => {
+  it('names the four organisations from the profile', () => {
+    expect(NAMED_PARTNERS).toHaveLength(4)
+    expect(NAMED_PARTNERS).toContain('Monrovia International Company')
+  })
+
+  it('lists the partner categories the company is seeking', () => {
+    expect(PARTNER_CATEGORIES.length).toBeGreaterThan(0)
+  })
+})
+
+describe('PROJECTS', () => {
+  it('has exactly one project, because the profile documents one', () => {
+    expect(PROJECTS).toHaveLength(1)
+  })
+
+  it('records the Monrovia International school supplies project accurately', () => {
+    const project = PROJECTS[0]
+    expect(project.client).toBe('Monrovia International Company')
+    expect(project.status).toBe('Ongoing')
+    expect(project.scope).toContain('Rivercess')
+    expect(project.scope).toContain('Rivergee')
+    expect(project.deliverables.length).toBeGreaterThan(0)
+  })
+})
+
+describe('commitments', () => {
+  it('has the nine mission commitments', () => {
+    expect(MISSION_COMMITMENTS).toHaveLength(9)
+  })
+
+  it('has the nine customer commitments', () => {
+    expect(CUSTOMER_COMMITMENTS).toHaveLength(9)
+  })
+})
+
+describe('about copy', () => {
+  it('has the company story as multiple paragraphs', () => {
+    expect(ABOUT_PARAGRAPHS.length).toBeGreaterThanOrEqual(3)
+    for (const paragraph of ABOUT_PARAGRAPHS) {
+      expect(paragraph.trim().length).toBeGreaterThan(0)
+    }
+  })
+
+  it('states the vision', () => {
+    expect(VISION_STATEMENT).toContain('African business group')
+  })
+})
