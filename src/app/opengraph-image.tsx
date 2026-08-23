@@ -19,20 +19,20 @@ export default function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#0B1F3A',
+          background: '#DCE3E8',
           padding: '72px',
-          fontFamily: 'Georgia, serif',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ display: 'flex', fontSize: 56, color: '#FAF9F6', fontWeight: 600 }}>H</div>
-          <div style={{ display: 'flex', fontSize: 56, color: '#C08A2E', fontStyle: 'italic' }}>&amp;</div>
-          <div style={{ display: 'flex', fontSize: 56, color: '#FAF9F6', fontWeight: 600 }}>A</div>
+          <div style={{ display: 'flex', fontSize: 56, color: '#0F1417', fontWeight: 600 }}>H</div>
+          <div style={{ display: 'flex', fontSize: 56, color: '#A8231B' }}>&amp;</div>
+          <div style={{ display: 'flex', fontSize: 56, color: '#0F1417', fontWeight: 600 }}>A</div>
           <div
             style={{
               display: 'flex',
               fontSize: 20,
-              color: '#FAF9F6',
+              color: '#5C6670',
               letterSpacing: 3,
               marginLeft: 16,
               opacity: 0.75,
@@ -43,13 +43,13 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', width: 80, height: 3, background: '#C08A2E', marginBottom: 32 }} />
-          <div style={{ display: 'flex', fontSize: 60, color: '#FAF9F6', lineHeight: 1.15 }}>
+          <div style={{ display: 'flex', width: 80, height: 3, background: '#A8231B', marginBottom: 32 }} />
+          <div style={{ display: 'flex', fontSize: 62, color: '#0F1417', lineHeight: 1.08, fontWeight: 700, letterSpacing: '-0.03em' }}>
             {TAGLINE}
           </div>
         </div>
 
-        <div style={{ display: 'flex', fontSize: 22, color: '#C08A2E', letterSpacing: 1 }}>
+        <div style={{ display: 'flex', fontSize: 20, color: '#A8231B', letterSpacing: 2 }}>
           {SECTORS_LINE}
         </div>
       </div>
