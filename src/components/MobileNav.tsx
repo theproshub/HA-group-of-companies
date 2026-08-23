@@ -12,10 +12,6 @@ export default function MobileNav() {
   const pathname = usePathname()
 
   useEffect(() => {
-    setOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
     if (!open) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
@@ -54,6 +50,7 @@ export default function MobileNav() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={() => setOpen(false)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'font-body border-line border-b py-3 text-base last:border-b-0',
