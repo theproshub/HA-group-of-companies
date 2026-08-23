@@ -136,6 +136,15 @@ would undersell the company's strongest story.
 
 ## 5. Visual design
 
+> **Superseded 2026-08-23.** The direction below ("corporate trust" — navy
+> `#0B1F3A`, gold `#C08A2E`, Fraunces + Inter) shipped and was then replaced at
+> the client's request. It relied on the default marketing grammar — eyebrow,
+> decorative rule, rounded cards, uniform rhythm — and its palette landed on a
+> known generative-design default. The current system is drawn from trade
+> documentation; see the "Design system" section of `README.md`. Sections 1–4
+> and 6–11 of this spec remain accurate.
+
+
 Direction: **corporate trust**. The site must read as bankable to someone
 deciding whether to send money abroad through this company.
 

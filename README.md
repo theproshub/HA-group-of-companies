@@ -89,8 +89,32 @@ of the institutional buyers this site is built to reach.
 - **Colour tokens** are defined in `src/app/globals.css` as CSS custom
   properties on `:root`, then mapped to Tailwind via `@theme inline`. Defining
   them directly inside `@theme` would freeze them and break dark mode.
-- The CTA band and footer use a hardcoded `#0B1F3A` rather than the `ink`
-  token, because `ink` inverts in dark mode and they must stay dark.
+- Every foreground/background pairing clears WCAG AA in both themes. If you
+  change a token, re-check it — `ink-3` originally shipped at 2.8:1.
+
+## Design system
+
+The visual language is drawn from the documentary world of international
+freight — bills of lading, packing lists, consignment schedules, stencilled
+carton marks. This is deliberate and load-bearing; please don't drift it back
+toward generic marketing-site patterns.
+
+| Element | Rule |
+|---|---|
+| `--copy` | Ground. The pale blue of an NCR duplicate form. |
+| `--stamp` | The only accent. Customs/ministry stamp ink. Marks and status, never decoration. |
+| `Archivo` | Display and body. Set large and tight for headings. |
+| `DM Mono` (`.data`) | Codes, references, numbers, labels, particulars. **Never** body copy or statement lines. |
+| `DocMarker` | Section reference (`02 / THE CHALLENGE`). Replaces the eyebrow-plus-rule pattern. Codes are sequential per page. |
+| `ShippingMark` | The signature element — the consignee block. Hero and footer only; don't scatter it. |
+| `ConsignmentSchedule` | The eleven sourcing stages as a schedule of works. |
+| `Block` | Square-cornered ruled block. Reads as a field on a form, not a UI card. |
+
+Deliberately absent, and to stay absent: letterspaced eyebrow labels paired
+with a decorative hairline, rounded cards in three-column grids, a single
+centred max-width column for every section, and one uniform vertical rhythm
+throughout. `Section` exposes `rhythm="tight" | "normal" | "open"` because
+even spacing everywhere is a tell.
 
 ## Before launch
 
