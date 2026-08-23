@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // A production build and `next dev` both write to `.next` and will clobber
+  // each other, which shows up as routes mysteriously 404ing in dev. Setting
+  // NEXT_DIST_DIR lets a verification build run alongside a live dev server.
+  // Unset (the default, and on Vercel) this stays `.next`.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
 }
 
 export default nextConfig
