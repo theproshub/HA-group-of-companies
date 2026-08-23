@@ -5,6 +5,7 @@ import DocMarker from '@/components/DocMarker'
 import PageHero from '@/components/PageHero'
 import CTABand from '@/components/CTABand'
 import ConsignmentSchedule from '@/components/ConsignmentSchedule'
+import TradeLane from '@/components/TradeLane'
 import WhatsAppLink from '@/components/WhatsAppLink'
 import {
   SOURCING_INTRO,
@@ -81,6 +82,8 @@ export default function SourcingPage() {
         title="Our sourcing process, step by step"
         intro="Our sourcing process is designed to provide customers with transparency and confidence."
       >
+        <TradeLane className="mb-20" />
+
         <ConsignmentSchedule steps={SOURCING_STEPS} />
 
         <div className="border-rule mt-16 border-t pt-10">

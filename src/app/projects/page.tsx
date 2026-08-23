@@ -3,6 +3,7 @@ import Container from '@/components/Container'
 import Section from '@/components/Section'
 import DocMarker from '@/components/DocMarker'
 import PageHero from '@/components/PageHero'
+import StampImpression from '@/components/StampImpression'
 import CTABand from '@/components/CTABand'
 import { PROJECTS, PROJECTS_INTRO } from '@/content/projects'
 import {
@@ -34,18 +35,18 @@ export default function ProjectsPage() {
           {PROJECTS.map((project) => (
             <article
               key={project.id}
-              className="border-rule bg-sheet border p-6 sm:p-10"
+              className="border-ink bg-sheet border-2"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <p className="data text-stamp text-xs font-semibold tracking-[0.18em] uppercase">
-                  Project {project.id}
+              {/* Header band, then the record body — set like a filed document */}
+              <div className="border-rule flex flex-wrap items-center justify-between gap-4 border-b px-6 py-3 sm:px-10">
+                <p className="data text-ink-3 text-[10px] tracking-[0.18em] uppercase">
+                  Record — Project {project.id}
                 </p>
-                <span className="border-stamp text-stamp data border px-3 py-1 text-xs font-semibold">
-                  {project.status}
-                </span>
+                <StampImpression>{project.status}</StampImpression>
               </div>
 
-              <h2 className="mt-5 text-2xl leading-snug sm:text-3xl">{project.title}</h2>
+              <div className="p-6 sm:p-10">
+              <h2 className="text-3xl leading-tight sm:text-4xl">{project.title}</h2>
 
               <dl className="mt-8 grid gap-6 sm:grid-cols-2">
                 <div>
@@ -87,6 +88,7 @@ export default function ProjectsPage() {
                   H &amp; A&rsquo;s role
                 </p>
                 <p className="text-ink-2 mt-3 leading-relaxed">{project.role}</p>
+                </div>
               </div>
             </article>
           ))}

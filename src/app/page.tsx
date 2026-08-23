@@ -5,6 +5,7 @@ import Block from '@/components/Block'
 import CTABand from '@/components/CTABand'
 import WhatsAppLink from '@/components/WhatsAppLink'
 import ShippingMark from '@/components/ShippingMark'
+import StampImpression from '@/components/StampImpression'
 import { TAGLINE } from '@/content/site'
 import { DIVISIONS } from '@/content/divisions'
 import { INDUSTRIES } from '@/content/industries'
@@ -191,7 +192,7 @@ export default function Home() {
         <div className="border-ink max-w-3xl border-2">
           <div className="border-rule data text-ink-3 flex items-center justify-between border-b px-5 py-2.5 text-[10px] tracking-[0.14em] uppercase">
             <span>Project {project.id}</span>
-            <span className="text-stamp">{project.status}</span>
+            <StampImpression>{project.status}</StampImpression>
           </div>
           <div className="p-6 sm:p-8">
             <h3 className="text-3xl">{project.title}</h3>
