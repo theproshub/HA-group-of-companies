@@ -18,10 +18,24 @@ export const SITE_NAME = 'H & A Group of Companies'
 export const SITE_SHORT_NAME = 'H & A'
 
 /**
- * No domain is registered yet. When one is, change this single constant —
- * metadataBase, sitemap.ts and the JSON-LD block all read from here.
+ * Resolved at build time, server-side only (sitemap.ts, robots.ts, layout.tsx).
+ * Hard-coding a domain that does not exist yet would publish a sitemap, canonical
+ * URLs, OG tags and JSON-LD all pointing at nothing.
+ *
+ * Order: an explicit NEXT_PUBLIC_SITE_URL wins, so setting that one variable is
+ * all a real domain needs. Otherwise Vercel's own production or preview URL is
+ * used, and local development falls back to localhost.
  */
-export const SITE_URL = 'https://hagroupliberia.com'
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
+  if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  }
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  return 'http://localhost:3000'
+}
+
+export const SITE_URL = resolveSiteUrl()
 
 export const TAGLINE = 'Connecting Global Markets with Local Opportunities'
 
