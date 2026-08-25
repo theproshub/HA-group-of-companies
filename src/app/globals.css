@@ -5,6 +5,8 @@
   --copy is the pale blue of an NCR duplicate — the carbon copy of the packing
   list that stays with the shipper. --stamp is customs/ministry stamp ink.
   One accent only. Everything else is ink, rule and paper.
+
+  Every foreground/background pairing clears WCAG AA in both themes.
 */
 :root {
   --copy: #DCE3E8;

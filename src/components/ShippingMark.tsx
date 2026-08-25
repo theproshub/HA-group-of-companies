@@ -49,7 +49,7 @@ export default function ShippingMark({
             <dd
               className={cn(
                 'text-ink min-w-0 font-medium tracking-[0.06em] uppercase',
-                size === 'lg' ? 'text-sm sm:text-lg lg:text-xl' : 'text-xs',
+                size === 'lg' ? 'text-sm sm:text-lg' : 'text-xs',
                 !line.label && 'w-full',
               )}
             >

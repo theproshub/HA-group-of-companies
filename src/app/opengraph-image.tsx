@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 import { SITE_NAME, TAGLINE, SECTORS_LINE } from '@/content/site'
 
@@ -6,10 +8,15 @@ export const contentType = 'image/png'
 export const alt = `${SITE_NAME} — ${TAGLINE}`
 
 /**
- * Every element needs an explicit display:flex — Satori, the renderer behind
- * ImageResponse, does not support the default block layout and throws at build.
+ * Colours match the site theme.
+ * Satori has no filesystem access at render time, so the mark is read at build
+ * time and embedded as a data URI. Every element needs an explicit display:flex
+ * — Satori does not implement block layout and throws without it.
  */
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = await readFile(join(process.cwd(), 'src/app/og-logo.png'))
+  const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
+
   return new ImageResponse(
     (
       <div
@@ -21,21 +28,18 @@ export default function OpengraphImage() {
           justifyContent: 'space-between',
           background: '#DCE3E8',
           padding: '72px',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          fontFamily: 'Helvetica, Arial, sans-serif',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ display: 'flex', fontSize: 56, color: '#0F1417', fontWeight: 600 }}>H</div>
-          <div style={{ display: 'flex', fontSize: 56, color: '#A8231B' }}>&amp;</div>
-          <div style={{ display: 'flex', fontSize: 56, color: '#0F1417', fontWeight: 600 }}>A</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoSrc} width={300} alt="" style={{ objectFit: 'contain' }} />
           <div
             style={{
               display: 'flex',
               fontSize: 20,
               color: '#5C6670',
               letterSpacing: 3,
-              marginLeft: 16,
-              opacity: 0.75,
             }}
           >
             GROUP OF COMPANIES
@@ -43,8 +47,17 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', width: 80, height: 3, background: '#A8231B', marginBottom: 32 }} />
-          <div style={{ display: 'flex', fontSize: 62, color: '#0F1417', lineHeight: 1.08, fontWeight: 700, letterSpacing: '-0.03em' }}>
+          <div style={{ display: 'flex', width: 80, height: 4, background: '#A8231B', marginBottom: 32 }} />
+          <div
+            style={{
+              display: 'flex',
+              fontSize: 62,
+              color: '#0F1417',
+              lineHeight: 1.08,
+              fontWeight: 700,
+              letterSpacing: '-0.02em',
+            }}
+          >
             {TAGLINE}
           </div>
         </div>
