@@ -47,6 +47,22 @@
   --font-data: var(--font-dm-mono);
 }
 
+/*
+  Fluid display scale. Fixed breakpoint sizes (text-[3.25rem] sm:text-[5rem])
+  left the hero 47px wider than a 320px viewport, which is both a horizontal
+  scroll and a WCAG 1.4.10 Reflow failure. These clamp against viewport width
+  so a long word can never outrun its container.
+
+  Minimum tap target and type sizes follow WCAG 2.5.8 and Apple HIG.
+*/
+:root {
+  --display-xl: clamp(2.25rem, 12vw, 6.5rem);
+  --display-lg: clamp(2rem, 9vw, 5.5rem);
+  --display-md: clamp(1.75rem, 6vw, 3.75rem);
+  --display-sm: clamp(1.5rem, 4.5vw, 2.25rem);
+  --tap-min: 2.75rem; /* 44px */
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -61,6 +77,7 @@
   }
 
   h1, h2, h3, h4 {
+    overflow-wrap: break-word;
     color: var(--ink);
     font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
@@ -69,7 +86,21 @@
     text-wrap: balance;
   }
 
-  p { text-wrap: pretty; }
+  /*
+    Cap the measure globally. At 834px, prose was running 96-101 characters per
+    line; comfortable is 45-75, and past ~85 the eye loses its place returning
+    to the next line. max-width only caps — short paragraphs are unaffected —
+    so this is safe to apply at the element level rather than per-component.
+  */
+  p {
+    max-width: 64ch;
+    text-wrap: pretty;
+  }
+
+  /* Escape hatch for the rare paragraph that must fill its column. */
+  .measure-full {
+    max-width: none;
+  }
 
   /* Data, references, codes and labels are set in mono because that is how
      they appear on the documents this design is drawn from. */
@@ -81,6 +112,13 @@
   :focus-visible {
     outline: 2px solid var(--stamp);
     outline-offset: 2px;
+  }
+
+  /* Landscape phones: 98px of a 390px-tall screen was header chrome. */
+  @media (orientation: landscape) and (max-height: 520px) {
+    [data-ops-strip] {
+      display: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -48,8 +48,8 @@ export default function WhatWeDoPage() {
                     <span
                       className={
                         division.status === 'core'
-                          ? 'border-stamp text-stamp data border px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase'
-                          : 'border-rule text-ink-3 data border px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase'
+                          ? 'border-stamp text-stamp data border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase'
+                          : 'border-rule text-ink-3 data border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase'
                       }
                     >
                       {division.status === 'core' ? 'Core business' : 'Developing'}
@@ -59,7 +59,7 @@ export default function WhatWeDoPage() {
                   {division.status === 'core' && (
                     <Link
                       href="/sourcing"
-                      className="data text-stamp mt-5 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+                      className="data text-stamp mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
                     >
                       See our sourcing process
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -71,7 +71,7 @@ export default function WhatWeDoPage() {
           ))}
         </div>
 
-        <p className="text-ink-3 mt-10 max-w-3xl text-sm leading-relaxed italic">
+        <p className="text-ink-3 mt-10 max-w-[62ch] text-sm leading-relaxed italic">
           {DIVISIONS_NOTE}
         </p>
       </Section>
@@ -80,7 +80,7 @@ export default function WhatWeDoPage() {
       <section id="why" className="bg-sheet border-rule scroll-mt-24 border-y py-16 sm:py-24">
         <Container>
           <DocMarker code="02" label="Why H &amp; A" />
-          <h2 className="max-w-3xl text-3xl leading-tight sm:text-4xl">
+          <h2 className="max-w-[20ch] text-[length:var(--display-sm)]">
             Nine reasons organizations work with us
           </h2>
           <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">

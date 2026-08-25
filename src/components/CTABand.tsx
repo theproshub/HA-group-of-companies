@@ -19,7 +19,7 @@ export default function CTABand({
       <Container>
         <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-copy text-4xl sm:text-5xl">{heading}</h2>
+            <h2 className="text-copy text-[length:var(--display-md)]">{heading}</h2>
           </div>
           <div className="lg:col-span-5 lg:pt-2">
             <p className="text-copy/70 leading-relaxed">{body}</p>
@@ -27,14 +27,14 @@ export default function CTABand({
               <WhatsAppLink />
               <Link
                 href="/contact"
-                className="data border-copy/40 hover:bg-copy/10 inline-flex items-center border-2 px-4 py-2.5 text-xs tracking-[0.12em] uppercase transition-colors"
+                className="data border-copy/40 hover:bg-copy/10 inline-flex min-h-11 items-center border-2 px-4 py-2.5 text-xs tracking-[0.12em] uppercase transition-colors"
               >
                 All contact details
               </Link>
             </div>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="data text-copy/60 hover:text-copy mt-5 inline-block text-xs underline underline-offset-4 transition-colors"
+              className="data text-copy/60 hover:text-copy mt-3 inline-flex min-h-11 items-center text-xs underline underline-offset-4 transition-colors"
             >
               {CONTACT.email}
             </a>

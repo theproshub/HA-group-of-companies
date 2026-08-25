@@ -22,7 +22,7 @@ export default function PageHero({
       <Container>
         <DocMarker code={code} label={label} />
         <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-12">
-          <h1 className="text-5xl sm:text-7xl lg:col-span-8 lg:text-[5.5rem]">
+          <h1 className="text-[length:var(--display-lg)] lg:col-span-8">
             {title}
           </h1>
           {intro && (

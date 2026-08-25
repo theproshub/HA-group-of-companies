@@ -89,7 +89,7 @@ export default function RootLayout({
         />
         <a
           href="#main"
-          className="bg-stamp text-stamp-ink data sr-only px-4 py-2 text-xs tracking-widest uppercase focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60]"
+          className="bg-stamp text-stamp-ink data sr-only px-4 text-xs tracking-widest uppercase focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:inline-flex focus:min-h-11 focus:items-center"
         >
           Skip to content
         </a>

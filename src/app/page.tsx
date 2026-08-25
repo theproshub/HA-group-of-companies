@@ -30,8 +30,8 @@ export default function Home() {
       <section className="border-rule border-b pt-16 pb-20 sm:pt-24 sm:pb-28">
         <Container>
           <div className="grid gap-x-12 gap-y-14 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h1 className="text-[3.25rem] sm:text-[5rem] lg:text-[6.5rem]">
+            <div className="min-w-0 lg:col-span-7">
+              <h1 className="text-[length:var(--display-xl)]">
                 {TAGLINE}
               </h1>
               <p className="text-ink-2 mt-10 max-w-[52ch] text-lg leading-relaxed">
@@ -44,14 +44,14 @@ export default function Home() {
                 <WhatsAppLink>Start a sourcing request</WhatsAppLink>
                 <Link
                   href="/sourcing"
-                  className="data border-ink text-ink hover:bg-ink hover:text-copy inline-flex items-center border-2 px-4 py-2.5 text-xs tracking-[0.12em] uppercase transition-colors"
+                  className="data border-ink text-ink hover:bg-ink hover:text-copy inline-flex min-h-11 items-center border-2 px-4 py-2.5 text-xs tracking-[0.12em] uppercase transition-colors"
                 >
                   The eleven stages
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5 lg:pt-4">
+            <div className="min-w-0 lg:col-span-5 lg:pt-4">
               <ShippingMark
                 lines={[
                   { label: 'Mark', value: 'H & A' },
@@ -60,7 +60,7 @@ export default function Home() {
                   { label: 'Handling', value: 'Sourcing & Supply' },
                 ]}
               />
-              <p className="data text-ink-3 mt-4 text-[10px] leading-relaxed tracking-[0.14em] uppercase">
+              <p className="data text-ink-3 mt-4 text-[11px] leading-relaxed tracking-[0.14em] uppercase">
                 Consignee mark — the block stencilled on every carton we move
               </p>
             </div>
@@ -82,7 +82,7 @@ export default function Home() {
                 name={DIVISION_ART[division.slug]}
                 className="text-stamp mb-6 size-14"
               />
-              <p className="data text-ink-3 text-[10px] tracking-[0.14em] uppercase">
+              <p className="data text-ink-3 text-[11px] tracking-[0.14em] uppercase">
                 {division.status === 'core' ? (
                   <span className="text-stamp">Core business</span>
                 ) : (
@@ -98,7 +98,7 @@ export default function Home() {
         </div>
         <Link
           href="/what-we-do"
-          className="data text-stamp mt-8 inline-block text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
+          className="data text-stamp mt-8 inline-flex min-h-11 items-center text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
         >
           All divisions &rarr;
         </Link>
@@ -112,7 +112,7 @@ export default function Home() {
               <p className="data text-stamp text-xs tracking-[0.14em] uppercase">
                 Our core business
               </p>
-              <h2 className="mt-5 text-4xl sm:text-5xl">
+              <h2 className="mt-5 text-[length:var(--display-md)]">
                 Eleven stages from request to delivery
               </h2>
               <p className="text-ink-2 mt-6 leading-relaxed">
@@ -122,7 +122,7 @@ export default function Home() {
               </p>
               <Link
                 href="/sourcing"
-                className="data text-stamp mt-7 inline-block text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
+                className="data text-stamp mt-7 inline-flex min-h-11 items-center text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
               >
                 Full schedule &rarr;
               </Link>
@@ -151,7 +151,7 @@ export default function Home() {
             <li key={industry.slug} className="border-rule border-b">
               <Link
                 href={`/industries#${industry.slug}`}
-                className="group flex items-baseline gap-5 py-3.5 transition-colors"
+                className="group flex min-h-11 items-center gap-5 py-3 transition-colors"
               >
                 <span className="text-rule-strong w-6 shrink-0" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
@@ -192,7 +192,7 @@ export default function Home() {
         </div>
         <Link
           href="/what-we-do#why"
-          className="data text-stamp mt-12 inline-block text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
+          className="data text-stamp mt-12 inline-flex min-h-11 items-center text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
         >
           All nine reasons &rarr;
         </Link>
@@ -201,7 +201,7 @@ export default function Home() {
       {/* Project — formatted as a consignment record */}
       <Section code="04" label="Project experience" title="On the books" rhythm="tight">
         <div className="border-ink max-w-3xl border-2">
-          <div className="border-rule data text-ink-3 flex items-center justify-between border-b px-5 py-2.5 text-[10px] tracking-[0.14em] uppercase">
+          <div className="border-rule data text-ink-3 flex items-center justify-between border-b px-5 py-2.5 text-[11px] tracking-[0.14em] uppercase">
             <span>Project {project.id}</span>
             <StampImpression>{project.status}</StampImpression>
           </div>
@@ -220,7 +220,7 @@ export default function Home() {
             <p className="text-ink-2 mt-6 leading-relaxed">{project.scope}</p>
             <Link
               href="/projects"
-              className="data text-stamp mt-6 inline-block text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
+              className="data text-stamp mt-6 inline-flex min-h-11 items-center text-xs tracking-[0.12em] uppercase underline-offset-4 hover:underline"
             >
               Full record &rarr;
             </Link>

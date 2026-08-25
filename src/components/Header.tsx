@@ -10,9 +10,9 @@ export default function Header() {
     <header className="border-ink bg-copy sticky top-0 z-50 border-b-2">
       {/* Operations strip — the routing line, the way a document header states
           its origin and destination. Text comes verbatim from the profile. */}
-      <div className="border-rule border-b">
+      <div data-ops-strip className="border-rule border-b">
         <Container>
-          <p className="data text-ink-3 py-1.5 text-[10px] tracking-[0.18em] uppercase">
+          <p className="data text-ink-3 py-1.5 text-[11px] tracking-[0.18em] uppercase">
             {CONTACT.sourcingOperations}
           </p>
         </Container>
@@ -20,7 +20,11 @@ export default function Header() {
 
       <Container>
         <div className="flex h-16 items-center justify-between gap-6 sm:h-[68px]">
-          <Link href="/" aria-label={`${SITE_NAME} — home`} className="shrink-0">
+          <Link
+            href="/"
+            aria-label={`${SITE_NAME} — home`}
+            className="flex min-h-11 shrink-0 items-center"
+          >
             <Wordmark />
           </Link>
 
@@ -30,7 +34,7 @@ export default function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-ink-2 hover:text-stamp transition-colors"
+                    className="text-ink-2 hover:text-stamp inline-flex min-h-11 items-center transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -42,7 +46,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             {/* Visible at every width: WhatsApp is the site's only conversion
                 path, and most of the audience is on small phones. */}
-            <WhatsAppLink className="px-3 py-2 text-[10px] sm:px-4 sm:py-2.5 sm:text-xs">
+            <WhatsAppLink className="px-3 py-2 text-[11px] sm:px-4 sm:py-2.5 sm:text-xs">
               WhatsApp
             </WhatsAppLink>
             <MobileNav />

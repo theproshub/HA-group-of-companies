@@ -59,7 +59,7 @@ export default function ContactPage() {
             </p>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="data text-stamp mt-6 inline-block text-sm break-all underline underline-offset-4 hover:opacity-80"
+              className="data text-stamp mt-4 inline-flex min-h-11 items-center text-sm break-all underline underline-offset-4 hover:opacity-80"
             >
               {CONTACT.email}
             </a>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                   <li key={phone.display} className="flex flex-wrap items-center gap-3">
                     <a
                       href={toTelHref(phone.display)}
-                      className="data text-ink hover:text-stamp text-base transition-colors"
+                      className="data text-ink hover:text-stamp inline-flex min-h-11 items-center text-base transition-colors"
                     >
                       {phone.display}
                     </a>
@@ -90,7 +90,7 @@ export default function ContactPage() {
                         href={toWhatsAppUrl(phone.display, CONTACT.whatsappMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border-stamp text-stamp data border px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors hover:opacity-80"
+                        className="border-stamp text-stamp data inline-flex min-h-11 items-center border px-3 text-[11px] tracking-[0.12em] uppercase transition-colors hover:opacity-80"
                       >
                         WhatsApp
                       </a>
@@ -129,7 +129,7 @@ export default function ContactPage() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="data text-ink hover:text-stamp inline-flex flex-col transition-colors"
+                      className="data text-ink hover:text-stamp inline-flex min-h-11 flex-col justify-center transition-colors"
                     >
                       <span className="text-base">{social.platform}</span>
                       <span className="text-ink-3 text-xs">{social.handle}</span>

@@ -34,7 +34,7 @@ export default function AboutPage() {
       />
 
       <Section>
-        <div className="max-w-3xl space-y-6">
+        <div className="max-w-[64ch] space-y-6">
           {ABOUT_PARAGRAPHS.map((paragraph) => (
             <p key={paragraph.slice(0, 40)} className="text-ink-2 text-lg leading-relaxed">
               {paragraph}
@@ -102,7 +102,7 @@ export default function AboutPage() {
       <section id="leadership" className="bg-sheet border-rule scroll-mt-24 border-y py-16 sm:py-24">
         <Container>
           <DocMarker code="05" label="Leadership" />
-          <h2 className="text-3xl leading-tight sm:text-4xl">Jointly led by its founders</h2>
+          <h2 className="text-[length:var(--display-sm)]">Jointly led by its founders</h2>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
             {FOUNDERS.map((founder) => (
@@ -201,7 +201,7 @@ export default function AboutPage() {
           </ul>
         </div>
 
-        <p className="text-ink-2 mt-10 max-w-3xl leading-relaxed">
+        <p className="text-ink-2 mt-10 max-w-[62ch] leading-relaxed">
           {PARTNERSHIP_INVITATION}
         </p>
       </Section>

@@ -39,14 +39,14 @@ export default function ProjectsPage() {
             >
               {/* Header band, then the record body — set like a filed document */}
               <div className="border-rule flex flex-wrap items-center justify-between gap-4 border-b px-6 py-3 sm:px-10">
-                <p className="data text-ink-3 text-[10px] tracking-[0.18em] uppercase">
+                <p className="data text-ink-3 text-[11px] tracking-[0.18em] uppercase">
                   Record — Project {project.id}
                 </p>
                 <StampImpression>{project.status}</StampImpression>
               </div>
 
               <div className="p-6 sm:p-10">
-              <h2 className="text-3xl leading-tight sm:text-4xl">{project.title}</h2>
+              <h2 className="text-[length:var(--display-sm)]">{project.title}</h2>
 
               <dl className="mt-8 grid gap-6 sm:grid-cols-2">
                 <div>
@@ -99,10 +99,10 @@ export default function ProjectsPage() {
       <section className="bg-sheet border-rule border-y py-16 sm:py-24">
         <Container>
           <DocMarker code="02" label="Our commitment" />
-          <h2 className="max-w-3xl text-3xl leading-tight sm:text-4xl">
+          <h2 className="max-w-[20ch] text-[length:var(--display-sm)]">
             Every procurement decision represents an investment
           </h2>
-          <p className="text-ink-2 mt-6 max-w-3xl text-lg leading-relaxed">
+          <p className="text-ink-2 mt-6 max-w-[62ch] text-lg leading-relaxed">
             {COMMITMENT_INTRO}
           </p>
           <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">

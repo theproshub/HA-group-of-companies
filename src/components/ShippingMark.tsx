@@ -30,15 +30,17 @@ export default function ShippingMark({
           <div
             key={line.value}
             className={cn(
-              'flex items-baseline gap-4',
+              'flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4',
               index > 0 && 'border-rule mt-3 border-t pt-3',
             )}
           >
             {line.label && (
               <dt
                 className={cn(
-                  'text-ink-3 shrink-0 tracking-[0.14em] uppercase',
-                  size === 'lg' ? 'w-24 text-[10px] sm:w-28 sm:text-xs' : 'w-20 text-[9px]',
+                  'text-ink-3 tracking-[0.14em] uppercase sm:shrink-0',
+                  size === 'lg'
+                    ? 'text-[11px] sm:w-24 sm:text-xs lg:w-28'
+                    : 'text-[11px] sm:w-20',
                 )}
               >
                 {line.label}
@@ -46,8 +48,8 @@ export default function ShippingMark({
             )}
             <dd
               className={cn(
-                'text-ink font-medium tracking-[0.06em] uppercase',
-                size === 'lg' ? 'text-base sm:text-xl' : 'text-xs',
+                'text-ink min-w-0 font-medium tracking-[0.06em] uppercase',
+                size === 'lg' ? 'text-sm sm:text-lg lg:text-xl' : 'text-xs',
                 !line.label && 'w-full',
               )}
             >

@@ -15,7 +15,7 @@ export default function StampImpression({
   return (
     <span
       className={cn(
-        'border-stamp text-stamp data inline-flex -rotate-3 items-center border-2 px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase',
+        'border-stamp text-stamp data inline-flex -rotate-3 items-center border-2 px-3 py-1.5 text-[11px] tracking-[0.2em] uppercase',
         'shadow-[inset_0_0_0_1px_var(--copy),0_0_0_1px_var(--stamp)]',
         className,
       )}

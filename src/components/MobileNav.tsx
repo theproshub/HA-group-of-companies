@@ -28,7 +28,7 @@ export default function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-        className="border-ink text-ink inline-flex h-9 w-9 items-center justify-center border-2"
+        className="border-ink text-ink inline-flex size-11 items-center justify-center border-2"
       >
         {open ? (
           <X className="h-5 w-5" aria-hidden="true" />

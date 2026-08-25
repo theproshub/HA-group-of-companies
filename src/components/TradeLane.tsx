@@ -56,7 +56,7 @@ function Wave() {
 export default function TradeLane({ className }: { className?: string }) {
   return (
     <figure className={cn('border-ink border-t-2 pt-8', className)}>
-      <figcaption className="data text-ink-3 mb-8 text-[10px] tracking-[0.16em] uppercase">
+      <figcaption className="data text-ink-3 mb-8 text-[11px] tracking-[0.16em] uppercase">
         Stages 01–06 complete before any cargo moves — request, research,
         supplier comparison, quotation and confirmation
       </figcaption>

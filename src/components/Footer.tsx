@@ -26,16 +26,16 @@ export default function Footer() {
                 { label: 'Operations', value: CONTACT.sourcingOperations },
               ]}
             />
-            <p className="data text-ink-3 mt-5 text-[10px] leading-relaxed tracking-[0.12em] uppercase">
+            <p className="data text-ink-3 mt-5 text-[11px] leading-relaxed tracking-[0.12em] uppercase">
               {SECTORS_LINE}
             </p>
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="data text-ink-3 text-[10px] tracking-[0.18em] uppercase">
+            <h2 className="data text-ink-3 text-[11px] tracking-[0.18em] uppercase">
               Contents
             </h2>
-            <ul className="data mt-4 space-y-2 text-xs">
+            <ul className="data mt-3 text-xs">
               {NAV_ITEMS.map((item, index) => (
                 <li key={item.href} className="flex gap-3">
                   <span className="text-rule-strong" aria-hidden="true">
@@ -43,7 +43,7 @@ export default function Footer() {
                   </span>
                   <Link
                     href={item.href}
-                    className="text-ink-2 hover:text-stamp tracking-[0.08em] uppercase transition-colors"
+                    className="text-ink-2 hover:text-stamp inline-flex min-h-11 items-center tracking-[0.08em] uppercase transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -53,14 +53,14 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="data text-ink-3 text-[10px] tracking-[0.18em] uppercase">
+            <h2 className="data text-ink-3 text-[11px] tracking-[0.18em] uppercase">
               Contact
             </h2>
-            <address className="data mt-4 space-y-2 text-xs not-italic">
+            <address className="data mt-3 text-xs not-italic">
               <p>
                 <a
                   href={toTelHref(CONTACT.primaryPhone.display)}
-                  className="text-ink-2 hover:text-stamp transition-colors"
+                  className="text-ink-2 hover:text-stamp inline-flex min-h-11 items-center transition-colors"
                 >
                   {CONTACT.primaryPhone.display}
                 </a>
@@ -68,7 +68,7 @@ export default function Footer() {
               <p>
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="text-ink-2 hover:text-stamp break-all transition-colors"
+                  className="text-ink-2 hover:text-stamp inline-flex min-h-11 items-center break-all transition-colors"
                 >
                   {CONTACT.email}
                 </a>
@@ -77,17 +77,17 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="data text-ink-3 text-[10px] tracking-[0.18em] uppercase">
+            <h2 className="data text-ink-3 text-[11px] tracking-[0.18em] uppercase">
               Follow
             </h2>
-            <ul className="data mt-4 space-y-2 text-xs">
+            <ul className="data mt-3 text-xs">
               {SOCIALS.map((social) => (
                 <li key={social.platform}>
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-ink-2 hover:text-stamp tracking-[0.08em] uppercase transition-colors"
+                    className="text-ink-2 hover:text-stamp inline-flex min-h-11 items-center tracking-[0.08em] uppercase transition-colors"
                   >
                     {social.platform}
                   </a>
@@ -97,7 +97,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-rule data flex flex-wrap items-baseline justify-between gap-4 border-t py-6 text-[10px] tracking-[0.14em] uppercase">
+        <div className="border-rule data flex flex-wrap items-baseline justify-between gap-4 border-t py-6 text-[11px] tracking-[0.14em] uppercase">
           <p className="text-stamp">{VALUES_LINE}</p>
           <p className="text-ink-3">
             &copy; {new Date().getFullYear()} {SITE_NAME}

@@ -26,7 +26,7 @@ export default function ConsignmentSchedule({
             <span aria-hidden="true">
               {String(step.number).padStart(2, '0')}
             </span>
-            <span className="text-ink-3 hidden text-[10px] tracking-[0.14em] uppercase sm:inline">
+            <span className="text-ink-3 hidden text-[11px] tracking-[0.14em] uppercase sm:inline">
               Stage
             </span>
           </div>

@@ -47,14 +47,14 @@ export default function Section({
                 a short centred-looking title reads as an accident. */}
             <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
               {title && (
-                <h2 className="text-4xl sm:text-5xl lg:col-span-7 lg:text-6xl">
+                <h2 className="text-[length:var(--display-md)] lg:col-span-7">
                   {title}
                 </h2>
               )}
               {intro && (
                 <p
                   className={cn(
-                    'text-ink-2 text-lg leading-relaxed',
+                    'text-ink-2 max-w-[62ch] text-lg leading-relaxed',
                     title ? 'lg:col-span-5 lg:self-end' : 'max-w-[58ch] lg:col-span-8',
                   )}
                 >

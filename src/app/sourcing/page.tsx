@@ -54,7 +54,7 @@ export default function SourcingPage() {
       <section className="bg-sheet border-rule border-y py-16 sm:py-24">
         <Container>
           <DocMarker code="03" label="What we coordinate" />
-          <h2 className="max-w-3xl text-3xl leading-tight sm:text-4xl">
+          <h2 className="max-w-[20ch] text-[length:var(--display-sm)]">
             Thirteen parts of the sourcing job, handled
           </h2>
           <ul className="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -67,7 +67,7 @@ export default function SourcingPage() {
               </li>
             ))}
           </ul>
-          <p className="text-ink-2 mt-10 max-w-3xl leading-relaxed">
+          <p className="text-ink-2 mt-10 max-w-[62ch] leading-relaxed">
             Our objective is to provide customers with a professional and reliable
             sourcing experience from initial request to final delivery.
           </p>
