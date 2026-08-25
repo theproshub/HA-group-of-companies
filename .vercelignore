@@ -1,0 +1,14 @@
+# Build output — Vercel builds from source, so shipping these wastes the upload
+# and can confuse the build. The first deploy attempted 93 MB because of them.
+.next
+.next-verify
+node_modules
+
+# Local-only material that has no bearing on the deployed site
+docs
+src/tests
+/tmp
+
+# Editor and OS noise
+.DS_Store
+*.log
