@@ -80,10 +80,18 @@
   These raise the ceilings so large displays keep scaling, and the body text
   lifts a step because those screens are viewed from further away.
 */
+/* From tablet up the hero scale is reduced; phones keep the larger setting. */
+@media (min-width: 640px) {
+  :root {
+    --display-xl: clamp(2rem, 8.5vw, 4.75rem);
+    --display-lg: clamp(1.875rem, 6.75vw, 4rem);
+  }
+}
+
 @media (min-width: 1600px) {
   :root {
-    --display-xl: clamp(6.5rem, 6.4vw, 9rem);
-    --display-lg: clamp(5.5rem, 5vw, 7rem);
+    --display-xl: clamp(4.75rem, 4.6vw, 6.25rem);
+    --display-lg: clamp(4rem, 3.8vw, 5.25rem);
     --display-md: clamp(3.75rem, 3.4vw, 4.75rem);
     --display-sm: clamp(2.25rem, 2vw, 2.75rem);
   }
