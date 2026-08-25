@@ -70,7 +70,6 @@ export default function Home() {
 
       {/* Divisions */}
       <Section
-        code="01"
         label="What we do"
         title="A diversified group, built around sourcing"
         intro="H & A operates with a primary focus on sourcing and supply, while developing additional divisions based on market opportunities."
@@ -130,10 +129,8 @@ export default function Home() {
 
             <ol className="data border-rule divide-rule divide-y border-t text-xs lg:col-span-7">
               {SOURCING_STEPS.map((step) => (
-                <li key={step.number} className="flex items-baseline gap-5 py-2.5">
-                  <span className="text-stamp w-6 shrink-0" aria-hidden="true">
-                    {String(step.number).padStart(2, '0')}
-                  </span>
+                <li key={step.number} className="flex items-baseline gap-3 py-2.5">
+                  <span className="bg-stamp mt-1.5 block size-1.5 shrink-0" aria-hidden="true" />
                   <span className="text-ink-2 tracking-[0.06em] uppercase">
                     {step.title}
                   </span>
@@ -145,17 +142,14 @@ export default function Home() {
       </section>
 
       {/* Industries — set as an index, not cards */}
-      <Section code="02" label="Industries" title="Sectors we serve" rhythm="tight">
+      <Section label="Industries" title="Sectors we serve" rhythm="tight">
         <ul className="border-rule data grid border-t text-xs sm:grid-cols-2">
-          {INDUSTRIES.map((industry, index) => (
+          {INDUSTRIES.map((industry) => (
             <li key={industry.slug} className="border-rule border-b">
               <Link
                 href={`/industries#${industry.slug}`}
                 className="group flex min-h-11 items-center gap-5 py-3 transition-colors"
               >
-                <span className="text-rule-strong w-6 shrink-0" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
                 <Pictogram
                   name={INDUSTRY_ART[industry.slug]}
                   className="text-ink-3 group-hover:text-stamp size-6 shrink-0 transition-colors"
@@ -174,7 +168,6 @@ export default function Home() {
 
       {/* Why — open rhythm, the page's most spacious moment */}
       <Section
-        code="03"
         label="Why H & A"
         title="Local understanding, global connections"
         rhythm="normal"
@@ -182,10 +175,7 @@ export default function Home() {
         <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2">
           {featured.map((point) => (
             <div key={point.number} className="border-ink border-t-2 pt-5">
-              <p className="data text-stamp text-xs" aria-hidden="true">
-                {String(point.number).padStart(2, '0')}
-              </p>
-              <h3 className="mt-4 text-2xl">{point.title}</h3>
+              <h3 className="text-2xl">{point.title}</h3>
               <p className="text-ink-2 mt-3 leading-relaxed">{point.description}</p>
             </div>
           ))}
@@ -199,7 +189,7 @@ export default function Home() {
       </Section>
 
       {/* Project — formatted as a consignment record */}
-      <Section code="04" label="Project experience" title="On the books" rhythm="tight">
+      <Section label="Project experience" title="On the books" rhythm="tight">
         <div className="border-ink max-w-3xl border-2">
           <div className="border-rule data text-ink-3 flex items-center justify-between border-b px-5 py-2.5 text-[11px] tracking-[0.14em] uppercase">
             <span>Project {project.id}</span>

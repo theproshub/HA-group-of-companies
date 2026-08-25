@@ -7,12 +7,10 @@ import DocMarker from './DocMarker'
  * centred beneath.
  */
 export default function PageHero({
-  code,
   label,
   title,
   intro,
 }: {
-  code: string
   label: string
   title: string
   intro?: string
@@ -20,7 +18,7 @@ export default function PageHero({
   return (
     <header className="border-rule border-b pt-14 pb-16 sm:pt-20 sm:pb-24">
       <Container>
-        <DocMarker code={code} label={label} />
+        <DocMarker label={label} />
         <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-12">
           <h1 className="text-[length:var(--display-lg)] lg:col-span-8">
             {title}

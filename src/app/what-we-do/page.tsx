@@ -22,7 +22,6 @@ export default function WhatWeDoPage() {
   return (
     <main id="main">
       <PageHero
-        code="01"
         label="What we do"
         title="A diversified group, built around sourcing"
         intro="H & A operates as a diversified business group with a primary focus on sourcing and supply, while developing additional divisions based on market opportunities."
@@ -30,7 +29,7 @@ export default function WhatWeDoPage() {
 
       <Section>
         <div className="space-y-6">
-          {DIVISIONS.map((division, index) => (
+          {DIVISIONS.map((division) => (
             <Block key={division.slug}>
               <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
                 <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-3">
@@ -38,9 +37,6 @@ export default function WhatWeDoPage() {
                     name={DIVISION_ART[division.slug]}
                     className="text-stamp size-14 shrink-0"
                   />
-                  <p className="data text-rule-strong text-sm" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </p>
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
@@ -79,20 +75,14 @@ export default function WhatWeDoPage() {
       {/* All nine reasons */}
       <section id="why" className="bg-sheet border-rule scroll-mt-24 border-y py-16 sm:py-24">
         <Container>
-          <DocMarker code="02" label="Why H &amp; A" />
+          <DocMarker label="Why H &amp; A" />
           <h2 className="max-w-[20ch] text-[length:var(--display-sm)]">
             Nine reasons organizations work with us
           </h2>
           <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_POINTS.map((point) => (
               <div key={point.number}>
-                <p
-                  className="data text-rule-strong text-3xl leading-none"
-                  aria-hidden="true"
-                >
-                  {String(point.number).padStart(2, '0')}
-                </p>
-                <h3 className="mt-4 text-lg leading-snug">{point.title}</h3>
+                <h3 className="text-lg leading-snug">{point.title}</h3>
                 <p className="text-ink-2 mt-2 text-sm leading-relaxed">
                   {point.description}
                 </p>

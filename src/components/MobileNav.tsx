@@ -53,13 +53,10 @@ export default function MobileNav() {
                   onClick={() => setOpen(false)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'border-rule flex gap-3 border-b py-3 text-xs tracking-[0.12em] uppercase last:border-b-0',
+                    'border-rule flex border-b py-3 text-xs tracking-[0.12em] uppercase last:border-b-0',
                     active ? 'text-stamp' : 'text-ink-2',
                   )}
                 >
-                  <span className="text-rule-strong" aria-hidden="true">
-                    {String(NAV_ITEMS.indexOf(item)).padStart(2, '0')}
-                  </span>
                   {item.label}
                 </Link>
               )

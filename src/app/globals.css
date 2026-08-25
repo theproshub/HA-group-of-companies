@@ -22,7 +22,7 @@
   --ink-3: #7C8A94;
   --rule: #263239;
   --rule-strong: #3A4952;
-  --stamp: #E85C4E;
+  --stamp: #FB2D2B;
   --stamp-ink: #0D1317;
 }
 
@@ -37,8 +37,8 @@
     --ink-3: #5C6670;
     --rule: #B6C2CA;
     --rule-strong: #8C9BA6;
-    --stamp: #A8231B;
-    --stamp-ink: #F4F7F9;
+    --stamp: #B70101;
+    --stamp-ink: #FFFFFF;
   }
 }
 
@@ -71,6 +71,28 @@
   --display-md: clamp(1.75rem, 6vw, 3.75rem);
   --display-sm: clamp(1.5rem, 4.5vw, 2.25rem);
   --tap-min: 2.75rem; /* 44px */
+}
+
+/*
+  Above ~1600px the clamps had all hit their ceilings, so the design stopped
+  responding: at 2560px the hero occupied 30% of the screen width and at 3440px
+  only 22%, inside a 1440px column with 1000px of dead gutter each side.
+  These raise the ceilings so large displays keep scaling, and the body text
+  lifts a step because those screens are viewed from further away.
+*/
+@media (min-width: 1600px) {
+  :root {
+    --display-xl: clamp(6.5rem, 6.4vw, 9rem);
+    --display-lg: clamp(5.5rem, 5vw, 7rem);
+    --display-md: clamp(3.75rem, 3.4vw, 4.75rem);
+    --display-sm: clamp(2.25rem, 2vw, 2.75rem);
+  }
+}
+
+@media (min-width: 1800px) {
+  body {
+    font-size: 1.0625rem; /* 17px */
+  }
 }
 
 @layer base {

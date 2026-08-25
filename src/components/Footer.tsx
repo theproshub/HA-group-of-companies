@@ -36,11 +36,8 @@ export default function Footer() {
               Contents
             </h2>
             <ul className="data mt-3 text-xs">
-              {NAV_ITEMS.map((item, index) => (
-                <li key={item.href} className="flex gap-3">
-                  <span className="text-rule-strong" aria-hidden="true">
-                    {String(index).padStart(2, '0')}
-                  </span>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
                   <Link
                     href={item.href}
                     className="text-ink-2 hover:text-stamp inline-flex min-h-11 items-center tracking-[0.08em] uppercase transition-colors"

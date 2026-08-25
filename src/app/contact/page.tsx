@@ -22,7 +22,6 @@ export default function ContactPage() {
   return (
     <main id="main">
       <PageHero
-        code="01"
         label="Contact"
         title="Tell us what you need. We help you source the solution."
         intro="For sourcing, procurement, supply, partnerships or other business inquiries, reach us directly. WhatsApp is the fastest way to get a response."

@@ -53,14 +53,26 @@ Append an object to `PROJECTS` in `src/content/projects.ts`. The projects page
 renders whatever is in the array — no layout changes needed. Update the
 "exactly one project" assertion in `src/tests/content.test.ts` when you do.
 
-## Dropping in the real logo
+## Brand assets
 
-1. Replace `public/logo.svg` with the real logo.
-2. To use it in the header and footer, edit `src/components/Wordmark.tsx` and
-   replace the text markup with a `next/image` pointing at the file. Both the
-   header and footer read from that one component.
-3. `src/app/icon.svg` is the browser-tab favicon and is separate — replace it
-   too if you want the tab icon to match.
+The official mark is `public/halogo.png` (1637x961, transparent). It is imported
+statically in `src/components/Wordmark.tsx` so Next reads its intrinsic size at
+build time and reserves the box, avoiding layout shift. The 1.28 MB source is
+never served — `next/image` delivers a ~7 KB WebP at the needed density.
+
+To replace it, drop a new file at the same path and keep the aspect ratio close
+to 1.7:1, or adjust the height class in `Wordmark.tsx`.
+
+`src/app/icon.png` (favicon), `src/app/apple-icon.png` and `src/app/og-logo.png`
+are generated from that source. Regenerate them if the mark changes.
+
+### Accent colour
+
+`--stamp` is sampled from the mark itself. The paper scheme uses `#B70101`
+unmodified; the ink scheme uses the same hue lifted 8% in lightness, because the
+mark's own `#F80705` reaches only 4.48:1 on `#0D1317` and AA requires 4.5.
+Every element that carries the accent — buttons, pictograms, section markers,
+the stamp impression, the trade-lane sea leg — reads from that one token.
 
 ## Content rules
 

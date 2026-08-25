@@ -22,23 +22,14 @@ export default function ConsignmentSchedule({
           key={step.number}
           className="border-rule grid gap-x-8 gap-y-3 border-b py-7 sm:py-9 lg:grid-cols-12"
         >
-          <div className="data text-stamp flex items-baseline gap-3 text-sm lg:col-span-2">
-            <span aria-hidden="true">
-              {String(step.number).padStart(2, '0')}
-            </span>
-            <span className="text-ink-3 hidden text-[11px] tracking-[0.14em] uppercase sm:inline">
-              Stage
-            </span>
-          </div>
-
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <h3 className="text-2xl sm:text-3xl">
               <span className="sr-only">Stage {step.number} of {steps.length}: </span>
               {step.title}
             </h3>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <p className="text-ink-2 leading-relaxed">{step.description}</p>
 
             {step.details && step.details.length > 0 && (

@@ -27,7 +27,6 @@ export default function AboutPage() {
   return (
     <main id="main">
       <PageHero
-        code="01"
         label="About us"
         title="A growing Liberian business group"
         intro="Founded on the belief that businesses and organizations in Liberia should have access to reliable products, competitive sourcing opportunities, quality services, and dependable business partners."
@@ -48,7 +47,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
             <div>
-              <DocMarker code="02" label="Our vision" />
+              <DocMarker label="Our vision" />
               <blockquote className="text-ink text-3xl leading-[1.05] font-bold tracking-[-0.03em] sm:text-4xl">
                 {VISION_STATEMENT}
               </blockquote>
@@ -62,7 +61,7 @@ export default function AboutPage() {
             </div>
 
             <div id="mission" className="scroll-mt-24">
-              <DocMarker code="03" label="Our mission" />
+              <DocMarker label="Our mission" />
               <blockquote className="text-ink text-3xl leading-[1.05] font-bold tracking-[-0.03em] sm:text-4xl">
                 {MISSION_STATEMENT}
               </blockquote>
@@ -85,7 +84,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core values */}
-      <Section id="values" code="04" label="Core values" title="What we hold ourselves to">
+      <Section id="values" label="Core values" title="What we hold ourselves to">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((value) => (
             <Block key={value.name}>
@@ -101,7 +100,7 @@ export default function AboutPage() {
       {/* Leadership */}
       <section id="leadership" className="bg-sheet border-rule scroll-mt-24 border-y py-16 sm:py-24">
         <Container>
-          <DocMarker code="05" label="Leadership" />
+          <DocMarker label="Leadership" />
           <h2 className="text-[length:var(--display-sm)]">Jointly led by its founders</h2>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
@@ -162,7 +161,6 @@ export default function AboutPage() {
       {/* Partnerships */}
       <Section
         id="partnerships"
-        code="06"
         label="Partnerships"
         title="Strategic partnerships"
         intro={PARTNERSHIP_INTRO}

@@ -25,7 +25,6 @@ export default function SourcingPage() {
   return (
     <main id="main">
       <PageHero
-        code="01"
         label="Our core business"
         title="International sourcing & supply"
         intro={SOURCING_INTRO}
@@ -33,7 +32,6 @@ export default function SourcingPage() {
 
       {/* The problem */}
       <Section
-        code="02"
         label="The challenge"
         title="Finding the right supplier abroad is difficult"
         intro="Issues such as these can create significant difficulties for businesses and organizations sourcing internationally. H & A helps simplify the process."
@@ -53,7 +51,7 @@ export default function SourcingPage() {
       {/* Services */}
       <section className="bg-sheet border-rule border-y py-16 sm:py-24">
         <Container>
-          <DocMarker code="03" label="What we coordinate" />
+          <DocMarker label="What we coordinate" />
           <h2 className="max-w-[20ch] text-[length:var(--display-sm)]">
             Thirteen parts of the sourcing job, handled
           </h2>
@@ -77,7 +75,6 @@ export default function SourcingPage() {
       {/* The eleven steps */}
       <Section
         id="process"
-        code="04"
         label="How it works"
         title="Our sourcing process, step by step"
         intro="Our sourcing process is designed to provide customers with transparency and confidence."

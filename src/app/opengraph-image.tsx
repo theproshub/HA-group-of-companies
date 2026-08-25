@@ -32,7 +32,6 @@ export default async function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoSrc} width={300} alt="" style={{ objectFit: 'contain' }} />
           <div
             style={{
@@ -47,7 +46,7 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', width: 80, height: 4, background: '#E85C4E', marginBottom: 32 }} />
+          <div style={{ display: 'flex', width: 80, height: 4, background: '#FB2D2B', marginBottom: 32 }} />
           <div
             style={{
               display: 'flex',
@@ -62,7 +61,7 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', fontSize: 20, color: '#E85C4E', letterSpacing: 2 }}>
+        <div style={{ display: 'flex', fontSize: 20, color: '#FB2D2B', letterSpacing: 2 }}>
           {SECTORS_LINE}
         </div>
       </div>

@@ -17,7 +17,6 @@ export default function IndustriesPage() {
   return (
     <main id="main">
       <PageHero
-        code="01"
         label="Industries"
         title="Sectors we serve"
         intro="H & A is positioned to serve a wide range of industries and organizations. The products listed below indicate the kinds of solutions we can source for each sector."

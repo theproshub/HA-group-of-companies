@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn'
 
 /**
  * The physical journey of a consignment, mapped onto the eleven sourcing
- * stages. Built from real elements rather than an image: it stays legible at
+ * sourcing sequence. Built from real elements rather than an image: it stays legible at
  * any width, scales without blurring, weighs nothing on a slow connection, and
  * every label is readable text rather than pixels.
  *
@@ -15,16 +15,15 @@ import { cn } from '@/lib/cn'
 type Leg = {
   label: string
   detail: string
-  stages: string
   kind: 'land' | 'sea'
 }
 
 const LEGS: readonly Leg[] = [
-  { label: 'Origin', detail: 'Supplier — China / International', stages: '07–08', kind: 'land' },
-  { label: 'Port of loading', detail: 'Cargo booked and loaded', stages: '09', kind: 'land' },
-  { label: 'Ocean freight', detail: 'In transit', stages: '09', kind: 'sea' },
-  { label: 'Port of discharge', detail: 'Liberia', stages: '09', kind: 'land' },
-  { label: 'Delivery', detail: 'Agreed destination', stages: '10–11', kind: 'land' },
+  { label: 'Origin', detail: 'Supplier — China / International', kind: 'land' },
+  { label: 'Port of loading', detail: 'Cargo booked and loaded', kind: 'land' },
+  { label: 'Ocean freight', detail: 'In transit', kind: 'sea' },
+  { label: 'Port of discharge', detail: 'Liberia', kind: 'land' },
+  { label: 'Delivery', detail: 'Agreed destination', kind: 'land' },
 ] as const
 
 /**
@@ -57,8 +56,8 @@ export default function TradeLane({ className }: { className?: string }) {
   return (
     <figure className={cn('border-ink border-t-2 pt-8', className)}>
       <figcaption className="data text-ink-3 mb-8 text-[11px] tracking-[0.16em] uppercase">
-        Stages 01–06 complete before any cargo moves — request, research,
-        supplier comparison, quotation and confirmation
+        Nothing moves until procurement — the request, research, supplier
+        comparison, quotation and confirmation all complete first
       </figcaption>
 
       <ol className="grid gap-x-4 gap-y-0 lg:grid-cols-5">
@@ -95,8 +94,7 @@ export default function TradeLane({ className }: { className?: string }) {
             </div>
 
             <div className="pb-10 lg:pt-5 lg:pb-0">
-              <p className="data text-stamp text-xs">{leg.stages}</p>
-              <h3 className="mt-2 text-lg leading-tight">{leg.label}</h3>
+              <h3 className="text-lg leading-tight">{leg.label}</h3>
               <p className="text-ink-2 mt-1.5 text-sm leading-snug">{leg.detail}</p>
             </div>
           </li>

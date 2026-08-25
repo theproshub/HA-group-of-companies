@@ -22,7 +22,6 @@ export default function ProjectsPage() {
   return (
     <main id="main">
       <PageHero
-        code="01"
         label="Project experience"
         title="Building a portfolio"
         intro={PROJECTS_INTRO}
@@ -98,7 +97,7 @@ export default function ProjectsPage() {
       {/* Commitment to customers */}
       <section className="bg-sheet border-rule border-y py-16 sm:py-24">
         <Container>
-          <DocMarker code="02" label="Our commitment" />
+          <DocMarker label="Our commitment" />
           <h2 className="max-w-[20ch] text-[length:var(--display-sm)]">
             Every procurement decision represents an investment
           </h2>

@@ -15,7 +15,6 @@ const RHYTHM = {
 
 export default function Section({
   children,
-  code,
   label,
   title,
   intro,
@@ -24,7 +23,6 @@ export default function Section({
   className,
 }: {
   children?: React.ReactNode
-  code?: string
   label?: string
   title?: string
   intro?: string
@@ -32,7 +30,7 @@ export default function Section({
   rhythm?: keyof typeof RHYTHM
   className?: string
 }) {
-  const hasHead = Boolean((code && label) || title || intro)
+  const hasHead = Boolean(label || title || intro)
   return (
     <section
       id={id}
@@ -41,7 +39,7 @@ export default function Section({
       <Container>
         {hasHead && (
           <>
-            {code && label && <DocMarker code={code} label={label} className="mb-8" />}
+            {label && <DocMarker label={label} className="mb-8" />}
             {/* Title anchors hard left. Asymmetry comes from the summary sitting
                 off in the right-hand columns, not from indenting the heading —
                 a short centred-looking title reads as an accident. */}
