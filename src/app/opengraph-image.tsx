@@ -26,7 +26,7 @@ export default async function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#DCE3E8',
+          background: '#0D1317',
           padding: '72px',
           fontFamily: 'Helvetica, Arial, sans-serif',
         }}
@@ -38,7 +38,7 @@ export default async function OpengraphImage() {
             style={{
               display: 'flex',
               fontSize: 20,
-              color: '#5C6670',
+              color: '#7C8A94',
               letterSpacing: 3,
             }}
           >
@@ -47,12 +47,12 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', width: 80, height: 4, background: '#A8231B', marginBottom: 32 }} />
+          <div style={{ display: 'flex', width: 80, height: 4, background: '#E85C4E', marginBottom: 32 }} />
           <div
             style={{
               display: 'flex',
               fontSize: 62,
-              color: '#0F1417',
+              color: '#E4EAEE',
               lineHeight: 1.08,
               fontWeight: 700,
               letterSpacing: '-0.02em',
@@ -62,7 +62,7 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', fontSize: 20, color: '#A8231B', letterSpacing: 2 }}>
+        <div style={{ display: 'flex', fontSize: 20, color: '#E85C4E', letterSpacing: 2 }}>
           {SECTORS_LINE}
         </div>
       </div>

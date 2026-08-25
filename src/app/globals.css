@@ -6,31 +6,39 @@
   list that stays with the shipper. --stamp is customs/ministry stamp ink.
   One accent only. Everything else is ink, rule and paper.
 
-  Every foreground/background pairing clears WCAG AA in both themes.
+  The two schemes are inverted against the system preference: the ink ground is
+  the default, and a system dark preference serves the paper ground.
+
+  Every foreground/background pairing clears WCAG AA in both schemes — the
+  ratios are unchanged by the swap, since the same pairs simply trade places.
 */
+/* Default: the ink-ground scheme. */
 :root {
-  --copy: #DCE3E8;
-  --sheet: #F4F7F9;
-  --ink: #0F1417;
-  --ink-2: #4A555E;
-  --ink-3: #5C6670;
-  --rule: #B6C2CA;
-  --rule-strong: #8C9BA6;
-  --stamp: #A8231B;
-  --stamp-ink: #F4F7F9;
+  color-scheme: dark;
+  --copy: #0D1317;
+  --sheet: #141C22;
+  --ink: #E4EAEE;
+  --ink-2: #9FADB6;
+  --ink-3: #7C8A94;
+  --rule: #263239;
+  --rule-strong: #3A4952;
+  --stamp: #E85C4E;
+  --stamp-ink: #0D1317;
 }
 
+/* Inverted: readers whose system asks for dark get the paper-ground scheme. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --copy: #0D1317;
-    --sheet: #141C22;
-    --ink: #E4EAEE;
-    --ink-2: #9FADB6;
-    --ink-3: #7C8A94;
-    --rule: #263239;
-    --rule-strong: #3A4952;
-    --stamp: #E85C4E;
-    --stamp-ink: #0D1317;
+    color-scheme: light;
+    --copy: #DCE3E8;
+    --sheet: #F4F7F9;
+    --ink: #0F1417;
+    --ink-2: #4A555E;
+    --ink-3: #5C6670;
+    --rule: #B6C2CA;
+    --rule-strong: #8C9BA6;
+    --stamp: #A8231B;
+    --stamp-ink: #F4F7F9;
   }
 }
 
