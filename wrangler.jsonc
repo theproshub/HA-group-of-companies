@@ -1,7 +1,7 @@
 // Cloudflare Workers config: serves the static export in ./out.
 // Cloudflare build command: npm run build:cloudflare
 // Cloudflare deploy command: npx wrangler deploy
-// Build variable needed: NEXT_PUBLIC_SITE_URL (the site's public address).
+// The site address defaults to https://hagroupliberia.com (see package.json).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ha-group-of-companies",
