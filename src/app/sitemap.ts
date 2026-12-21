@@ -13,3 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: item.href === '/' ? 1 : 0.8,
   }))
 }
+
+// Built once at build time (required for the Cloudflare static export).
+export const dynamic = 'force-static'

@@ -69,3 +69,6 @@ export default async function OpengraphImage() {
     size,
   )
 }
+
+// Built once at build time (required for the Cloudflare static export).
+export const dynamic = 'force-static'

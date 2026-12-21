@@ -1,6 +1,14 @@
 import type { NextConfig } from 'next'
 
+// STATIC_EXPORT=1 (set by `npm run build:cloudflare`) builds the whole site as
+// plain files in ./out for Cloudflare. Without it, the build is unchanged.
+const staticExport = process.env.STATIC_EXPORT === '1'
+
 const nextConfig: NextConfig = {
+  ...(staticExport
+    ? // A static export has no server to resize images, so serve them as-is.
+      { output: 'export' as const, images: { unoptimized: true } }
+    : {}),
   // Pin the workspace root. Without this, Turbopack walks up and finds an
   // unrelated pnpm-lock.yaml in the home directory and warns on every build.
   turbopack: {
